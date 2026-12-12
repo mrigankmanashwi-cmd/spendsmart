@@ -54,7 +54,14 @@ User: Paid ₹250 for lunch with friends yesterday
 User: uber to airport 640 rupees
 {"amount":640,"category":"travel","note":"Uber to airport","date":"2025-03-10"}
 User: electricity bill 1800 on 2025-03-01
-{"amount":1800,"category":"bills","note":"Electricity bill","date":"2025-03-01"}`;
+{"amount":1800,"category":"bills","note":"Electricity bill","date":"2025-03-01"}
+User: bought a movie ticket for 300 on 2025-03-08
+{"amount":300,"category":"entertainment","note":"Movie ticket","date":"2025-03-08"}`;
+}
+
+// Some models wrap JSON in ```json fences even when told not to; remove them before parsing.
+function stripCodeFences(text) {
+  return String(text || "").replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "").trim();
 }
 
 export async function parseExpenseText(text, userId) {
@@ -78,7 +85,7 @@ export async function parseExpenseText(text, userId) {
 
   let raw;
   try {
-    raw = JSON.parse(completion.choices[0].message.content);
+    raw = JSON.parse(stripCodeFences(completion.choices[0].message.content));
   } catch {
     throw new AppError(422, "The AI returned an unreadable answer. Try rephrasing.");
   }
