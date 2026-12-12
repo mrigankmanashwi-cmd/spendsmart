@@ -36,7 +36,12 @@ export default function ExpenseCard({ expense, onUpdate, onDelete }) {
       </span>
       <time>{new Date(expense.date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</time>
       <button className="link" onClick={() => setEditing(true)}>Edit</button>
-      <button className="link danger" onClick={() => onDelete(expense._id)}>Delete</button>
+      <button
+        className="link danger"
+        onClick={() => window.confirm("Delete this expense?") && onDelete(expense._id)}
+      >
+        Delete
+      </button>
     </li>
   );
 }
