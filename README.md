@@ -47,3 +47,4 @@ Errors: 400 validation, 401 auth, 404 not found, 409 duplicate email, 422 bad LL
 ## Deploy
 - Backend: Render/Railway. Root `server`, start `npm start`, set the env vars from `.env.example`.
 - Frontend: Vercel/Netlify. Root `client`, set `VITE_API_URL` to the deployed API, and set `CLIENT_ORIGIN` on the server to the frontend URL.
+Live API: https://spendsmart-frrp.onrender.com/api/health
